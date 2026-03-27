@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sales Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            margin-bottom: 30px;
+        }
+
+        .form-box input, .form-box select {
+            padding: 8px;
+            margin: 5px;
+            width: 20%;
+        }
+
+        .form-box button {
+            padding: 10px 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .form-box button:hover {
+            background: #219150;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            background: #2980b9;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #1f6690;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Sales Management</h1>
+
+<div class="container">
+
+    <!-- 🔹 Add Sale Form -->
+    <div class="form-box">
+        <form action="/addSale" method="post">
+
+            <!-- Product Dropdown -->
+            <select name="productId" required>
+                <option value="">Select Product</option>
+                <option th:each="p : ${products}"
+                        th:value="${p.id}"
+                        th:text="${p.name}">
+                </option>
+            </select>
+
+            <input type="number" name="quantity" placeholder="Quantity" required />
+            <input type="number" name="price" placeholder="Selling Price" required />
+
+            <button type="submit">Add Sale</button>
+        </form>
+    </div>
+
+    <!-- 🔹 Sales Table -->
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Date</th>
+            <th>Invoice</th>
+        </tr>
+
+        <tr th:each="sale : ${sales}">
+            <td th:text="${sale.id}"></td>
+            <td th:text="${sale.product.name}"></td>
+            <td th:text="${sale.quantity}"></td>
+            <td th:text="${sale.sellingPrice}"></td>
+            <td th:text="${sale.date}"></td>
+
+            <!-- 🔥 Invoice Button -->
+            <td>
+                <a class="btn"
+                   th:href="@{/invoice/{id}(id=${sale.id})}">
+                    Download
+                </a>
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>
